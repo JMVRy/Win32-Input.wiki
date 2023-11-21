@@ -206,101 +206,98 @@ InputOperations contains the following data types:
 <hr />
 </details>
 
-MouseOperations contains the following public methods:
+InputOperations contains the following public methods:
 <details>
 <summary>Public Methods</summary>
 <hr />
 
 #### Public Methods
-- [`FindWindowByCaption`](#findwindowbycaption-string-caption----intptr)`( string ) -> IntPtr`
-- [`GetPixelColor`](#getpixelcolor-mouseoperationsmousepoint-mousepoint----mouseoperationscolor)`( MouseOperations.MousePoint ) -> MouseOperations.Color`
-- [`GetPixelColor`](#getpixelcolor-intptr-hwnd-mouseoperationsmousepoint-mousepoint----mouseoperationscolor)`( IntPtr, MouseOperations.MousePoint ) -> MouseOperations.Color`
-- [`GetPixelColor`](#getpixelcolor-int-x-int-y----mouseoperationscolor)`( int, int ) -> MouseOperations.Color`
-- [`GetPixelColor`](#getpixelcolor-intptr-hwnd-int-x-int-y----mouseoperationscolor)`( IntPtr, int, int ) -> MouseOperations.Color`
-- [`SetCursorPosition`](#setcursorposition-int-x-int-y----void)`( int, int ) -> void`
-- [`SetCursorPosition`](#setcursorposition-mouseoperationsmousepoint-point----void)`( MouseOperations.MousePoint ) -> void`
-- [`GetCursorPosition`](#getcursorposition----mouseoperationsmousepoint)`() -> MouseOperations.MousePoint`
-- [`MouseEvent`](#mouseevent-mouseoperationsmouseeventflags-value----void)`( MouseOperations.MouseEventFlags ) -> void`
+- [`GetLastError`](#getlasterror----int)`( ) -> int`
+- [`GetExtraInfo`](#getextrainfo----intptr)`( ) -> IntPtr`
+- [`GetClipboardText`](#getclipboardtext----string)`( ) -> string`
+- [`InputEvent`](#inputevent-input-inputs----uint)`( INPUT[] ) -> uint`
+- [`SendUnicode`](#sendunicode-string-s-uint-milliseconddelay--0----uint)`( string, uint ) -> uint`
+- [`SendUnicode`](#sendunicode-char-c-uint-milliseconddelay--0----uint)`( char, uint ) -> uint`
+- [`SendUnicode`](#sendunicode-char-chars-uint-milliseconddelay--0----uint)`( char[], uint ) -> uint`
+- [`SendKeypress`](#sendkeypress-virtualkey-vk-uint-milliseconddelay--0----uint)`( VirtualKey, uint ) -> uint`
+- [`SendKeypress`](#sendkeypress-virtualkey-virtualkeys-uint-milliseconddelay--0----uint)`( VirtualKey[], uint ) -> uint`
 
 
-### FindWindowByCaption( string caption ) -> IntPtr
+### GetLastError( ) -> int
 
-Finds a window using it's caption.
+Gets the last error produced by Win32.
 
-`string caption`: The caption of the Window you need
+Returns: An integer representation of various error values. See [this website for all error codes possible](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes#system-error-codes).
 
-Returns: A pointer to the window handle you want
+### GetExtraInfo( ) -> IntPtr
 
-### GetPixelColor( MouseOperations.MousePoint mousePoint ) -> MouseOperations.Color
+Gets extra info about the input, required by `SendInput` when using `KEYBDINPUT` or `MOUSEINPUT`.
 
-Gets the pixel data on screen with the specified coordinate
+Returns: A pointer containing the extra information, which is device specific.
 
-`MouseOperations.MousePoint mousePoint`: The coordinate for the pixel
+### GetClipboardText( ) -> string
 
-Returns: The pixel's data at the given coordinate. If outside the clipping region, returns an error value of 0xFFFFFFFF
+Gets text data from the clipboard.
 
-### GetPixelColor( IntPtr hWnd, MouseOperations.MousePoint mousePoint ) -> MouseOperations.Color
+Returns: A string containing the text information on the clipboard.
 
-Gets the pixel data on the given window handle with the specified coordinate
+### InputEvent( INPUT\[] inputs ) -> uint
 
-`IntPtr hWnd`: A handle to the window whose DC is to be retrieved. If this value is IntPtr.Zero, GetPixelColor is absolute. Otherwise, it is relative to the window.
+Sends any input events.
 
-`MouseOperations.MousePoint mousePoint`: The relative coordinate for the pixel, depending on the value of `hWnd`
+`INPUT[] inputs`: An array of inputs to be sent.
 
-Returns: The pixel's data at the given coordinate. If outside the clipping region, returns an error value of 0xFFFFFFFF
+Returns: The number of successful inputs. If 0, another thread has blocked the input. If blocked by UIPI, neither `GetLastError` nor the return value will indicate such.
 
-### GetPixelColor( int x, int y ) -> MouseOperations.Color
+### SendUnicode( string s, uint millisecondDelay = 0 ) -> uint
 
-Gets the pixel data on screen with the specified coordinate
+Sends a string of Unicode characters as input
 
-`int x`: The x coordinate of the pixel
+`string s`: The string you wish to input
 
-`int y`: The y coordinate of the pixel
+`uint millisecondDelay`: The delay between key press and release. This is not a delay between individual keys.
 
-Returns: The pixel's data at the given coordinate. If outside the clipping region, returns an error value of 0xFFFFFFFF
+Returns: The number of successful inputs. If 0, another thread has blocked the input. If blocked by UIPI, neither `GetLastError` nor the return value will indicate such.
 
-### GetPixelColor( IntPtr hWnd, int x, int y ) -> MouseOperations.Color
+### SendUnicode( char c, uint millisecondDelay = 0 ) -> uint
 
-Gets the pixel data on the given window handle with the specified coordinate
+Sends a single Unicode character as input
 
-`IntPtr hWnd`: A handle to the window whose DC is to be retrieved. If this value is IntPtr.Zero, GetPixelColor is absolute. Otherwise, it is relative to the window.
+`char c`: The character you wish to input
 
-`int x`: The relative x coordinate of the pixel, depending on the value of `hWnd`
+`uint millisecondDelay`: The delay between key press and release. This is not a delay between individual keys.
 
-`int y`: The relative y coordinate of the pixel, depending on the value of `hWnd`
+Returns: The number of successful inputs. If 0, another thread has blocked the input. If blocked by UIPI, neither `GetLastError` nor the return value will indicate such.
 
-Returns: The pixel's data at the given coordinate. If outside the clipping region, returns an error value of 0xFFFFFFFF
+### SendUnicode( char\[] chars, uint millisecondDelay = 0 ) -> uint
 
-### SetCursorPosition( int x, int y ) -> void
+Sends an array of Unicode characters as input
 
-Sets the user's cursor position to the specified coordinate
+`char[] chars`: The array of characters you wish to input
 
-`int x`: The x coordinate to move the cursor to
+`uint millisecondDelay`: The delay between key press and release. This is not a delay between individual keys.
 
-`int y`: The y coordinate to move the cursor to
+Returns: The number of successful inputs. If 0, another thread has blocked the input. If blocked by UIPI, neither `GetLastError` nor the return value will indicate such.
 
-### SetCursorPosition( MouseOperations.MousePoint point ) -> void
+### SendKeypress( VirtualKey vk, uint millisecondDelay = 0 ) -> uint
 
-Sets the user's cursor position to the specified coordinate
+Sends a virtual key as input
 
-`MouseOperations.MousePoint point`: The coordinate to move the cursor to
+`VirtualKey vk`: The virtual key you wish to input
 
-### GetCursorPosition( ) -> MouseOperations.MousePoint
+`uint millisecondDelay`: The delay between key press and release. This is not a delay between individual keys.
 
-Gets the user's current cursor position
+Returns: The number of successful inputs. If 0, another thread has blocked the input. If blocked by UIPI, neither `GetLastError` nor the return value will indicate such.
 
-Returns: The coordinate of the mouse position
+### SendKeypress( VirtualKey\[] virtualKeys, uint millisecondDelay = 0 ) -> uint
 
-### MouseEvent( MouseOperations.MouseEventFlags value ) -> void
+Sends an array of virtual keys as input
 
-Sends the specified mouse input events at the current mouse position
+`VirtualKey[] virtualKeys`: The array of virtual keys you wish to input
 
-`MouseOperations.MouseEventFlags value`: The mouse events that need to be sent. To combine multiple events (e.g. LeftDown + LeftUp), just use bitwise or (`|`). For example:
-```cs
-using JMVR;
+`uint millisecondDelay`: The delay between key press and release. This is not a delay between individual keys.
 
-MouseOperations.MouseEvent( MouseOperations.MouseEventFlags.LeftDown | MouseOperations.MouseEventFlags.LeftUp );
-```
+Returns: The number of successful inputs. If 0, another thread has blocked the input. If blocked by UIPI, neither `GetLastError` nor the return value will indicate such.
 
 <hr />
 </details>
